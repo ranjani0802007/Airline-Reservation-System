@@ -1,0 +1,97 @@
+{% extends 'reservations/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4"><i class="fas fa-search"></i> Search Results</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" action="{% url 'search_flights' %}" class="row g-3">
+                <div class="col-md-3">
+                    <input type="text" name="origin" class="form-control" placeholder="Origin Code" value="{{ request.GET.origin }}">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="destination" class="form-control" placeholder="Destination Code" value="{{ request.GET.destination }}">
+                </div>
+                <div class="col-md-3">
+                    <input type="date" name="date" class="form-control" value="{{ request.GET.date }}">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        {% if flights %}
+            <div class="col-12 mb-3">
+                <span class="text-muted">Found {{ flights.count }} flight(s)</span>
+            </div>
+            {% for flight in flights %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">{{ flight.flight_number }}</h5>
+                            <span class="badge badge-info">{{ flight.airline.code }}</span>
+                        </div>
+                        <div class="route-info mb-3">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <strong>{{ flight.origin.code }}</strong>
+                                    <small class="text-muted d-block">{{ flight.origin.city }}</small>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ flight.destination.code }}</strong>
+                                    <small class="text-muted d-block">{{ flight.destination.city }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flight-details">
+                            <p class="mb-1">
+                                <i class="far fa-clock"></i>
+                                {{ flight.departure_time|date:"M d, Y H:i" }}
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-chair"></i>
+                                Available: {{ flight.available_seats }} seats
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-tag"></i>
+                                <span class="h5 text-primary">${{ flight.price }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        {% if user.is_authenticated and flight.available_seats > 0 %}
+                        <a href="{% url 'booking_create' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-ticket-alt"></i> Book Now
+                        </a>
+                        {% else %}
+                        <button class="btn btn-secondary w-100" disabled>
+                            <i class="fas fa-lock"></i> 
+                            {% if not user.is_authenticated %}Login to Book{% else %}No Seats{% endif %}
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center py-5">
+                    <i class="fas fa-plane-slash fa-3x mb-3 d-block"></i>
+                    <h4>No flights found</h4>
+                    <p>Try adjusting your search criteria or <a href="{% url 'home' %}">browse all flights</a></p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'reservations/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-map-marker-alt"></i> Airports</h2>
+        <a href="{% url 'airport_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Airport
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Code</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for airport in airports %}
+                <tr>
+                    <td><strong>{{ airport.name }}</strong></td>
+                    <td><span class="badge badge-info">{{ airport.code }}</span></td>
+                    <td>{{ airport.city }}</td>
+                    <td>{{ airport.country }}</td>
+                    <td>
+                        <a href="{% url 'airport_update' airport.id %}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'airport_delete' airport.id %}" class="btn btn-sm btn-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center py-3">
+                        <div class="text-muted">
+                            <i class="fas fa-map-marker-alt fa-2x mb-2 d-block"></i>
+                            No airports available. <a href="{% url 'airport_create' %}">Add your first airport</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

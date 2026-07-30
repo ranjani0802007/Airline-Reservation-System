@@ -1,0 +1,40 @@
+{% extends 'reservations/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">Cancel Booking</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-times-circle" style="font-size: 4rem; color: #e74c3c;"></i>
+                    </div>
+                    <h5 class="text-center mb-3">Are you sure you want to cancel this booking?</h5>
+                    <div class="alert alert-warning">
+                        <strong>Booking Reference:</strong> {{ booking.booking_reference }}<br>
+                        <strong>Flight:</strong> {{ booking.flight.flight_number }}<br>
+                        <strong>Route:</strong> {{ booking.flight.origin.code }} → {{ booking.flight.destination.code }}<br>
+                        <strong>Seats:</strong> {{ booking.number_of_seats }}<br>
+                        <strong>Total Price:</strong> ${{ booking.total_price }}
+                    </div>
+                    <p class="text-danger text-center">This action cannot be undone!</p>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-times"></i> Yes, Cancel Booking
+                            </button>
+                            <a href="{% url 'booking_list' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> No, Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
